@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
