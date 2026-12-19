@@ -1,0 +1,7 @@
+[
+  { "id": "ads", "name": "Ads", "line": "One offer, one speaker, no dead seconds. Made to stop a thumb and start a conversation." },
+  { "id": "motion", "name": "Motion design", "short": "Motion", "line": "For the things a camera can’t film: a theory, a system, a product that lives on a screen." },
+  { "id": "explainers", "name": "Explainers", "line": "A lot of facts, cut so you can follow them without pausing." },
+  { "id": "clubs", "name": "Clubs and bars", "short": "Clubs", "line": "Promos that make a Friday night look like a bad time to stay home." },
+  { "id": "stories", "name": "Stories", "line": "People, places and festivals, told the way you’d tell a friend." }
+]

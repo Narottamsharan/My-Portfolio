@@ -1,0 +1,3 @@
+@import './main.css';
+@import './phone.css' (max-width: 680px);
+@import './pages.css';

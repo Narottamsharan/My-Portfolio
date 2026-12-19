@@ -1,0 +1,844 @@
+/* The phone has its own design: one bar at the thumb, full-width pictures, work you swipe. Loaded at 680 px and below, after style.css. */
+:root {
+  --gap: 10px;
+  --pad: 10px;
+  --r: 24px;
+  --bar: calc(62px + max(10px, env(safe-area-inset-bottom)) + 10px);
+}
+
+html {
+  scroll-padding-top: 0;
+}
+
+h2 {
+  font-size: 42px;
+}
+
+.ph {
+  display: inline;
+}
+
+/* One bar, where the thumb is. The theme button sits on the opening picture and scrolls away with it. */
+.top,
+.past .top {
+  position: absolute;
+  inset: 10px 10px auto;
+  height: 48px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  justify-content: flex-end;
+}
+
+.me-link {
+  display: none !important;
+}
+
+.theme {
+  color: #f4f8f6;
+  background: rgb(15 26 23 / .5);
+  border-radius: 50%;
+}
+
+.theme:hover {
+  background: rgb(15 26 23 / .8);
+}
+
+.top nav {
+  position: fixed;
+  z-index: 5;
+  inset: auto 10px max(10px, env(safe-area-inset-bottom));
+  height: 62px;
+  padding: 6px;
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto 50px;
+  gap: 2px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent), 0 8px 24px rgb(0 0 0 / .22);
+  transition: transform .45s var(--ease), visibility .45s;
+}
+
+.top nav a {
+  justify-content: center;
+  min-height: 50px;
+  font-weight: 600;
+  padding: 0 6px;
+  border-radius: 16px;
+  transition: background-color .3s;
+}
+
+.top nav a:hover {
+  background: none;
+}
+
+.top nav [aria-current] {
+  background: color-mix(in srgb, var(--ink) 13%, transparent) !important;
+}
+
+.top nav .hire,
+.top nav .hire:hover {
+  margin: 0 4px 0 0;
+  padding: 0 14px;
+  background: var(--acc);
+  color: var(--on);
+}
+
+.top nav .reach {
+  width: 50px;
+  margin: 0;
+}
+
+@media (max-width: 350px) {
+  .top nav a {
+    font-size: 15px;
+    padding: 0;
+  }
+  .top nav .hire {
+    padding: 0 9px !important;
+  }
+}
+
+.closing .top nav:not(:focus-within) {
+  transform: translateY(140%);
+  visibility: hidden;
+}
+
+/* The opening: your portrait fills the screen, the words sit in its shadow. It stays dark in both themes. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  height: auto;
+  min-height: max(100vh, 540px);
+  min-height: max(100svh, 540px);
+  padding: 0 20px calc(var(--bar) + 10px);
+  background: #0f1a17;
+  color: #f4f8f6;
+  border-radius: 0 0 30px 30px;
+  overflow: hidden;
+}
+
+.me {
+  display: contents;
+}
+
+.me > img {
+  inset: 0 0 auto;
+}
+
+.me::after {
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(to bottom, rgb(15 26 23 / 0) 30%, rgb(15 26 23 / .62) 52%, #0f1a17 72%);
+}
+
+.me .glass,
+.say {
+  position: relative;
+  z-index: 1;
+  inset: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.me h1 {
+  font-size: 24px;
+  margin-bottom: 3px;
+}
+
+.me .glass p {
+  color: #f6ab7a;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.say {
+  gap: 18px;
+}
+
+.big {
+  --f: min(19.8cqw, 12svh);
+}
+
+.set {
+  color: #b9cbc4;
+}
+
+.say > div {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.say div p {
+  max-width: none;
+  color: #b9cbc4;
+}
+
+.say .quiet,
+.pick,
+.cats {
+  display: none;
+}
+
+.gos {
+  display: flex;
+  gap: 8px;
+}
+
+.gos .btn {
+  flex: 1 1 0;
+  min-height: 58px;
+  padding: 0 6px;
+  gap: 8px;
+  border-radius: 18px;
+  font-size: 17px;
+  letter-spacing: -.01em;
+}
+
+.gos .three {
+  flex-grow: .92;
+  display: inline-flex;
+  justify-content: center;
+  text-align: center;
+  color: #f4f8f6;
+  background: rgb(44 66 59 / .92);
+}
+
+@media (max-height: 740px) {
+  .hero {
+    gap: 8px;
+    padding-bottom: calc(var(--bar) + 4px);
+  }
+  .me::after {
+    background: linear-gradient(to bottom, rgb(15 26 23 / 0) 26%, rgb(15 26 23 / .76) 48%, #0f1a17 68%);
+  }
+  .me h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .me .glass p {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .big {
+    --f: min(19.8cqw, 9.6svh);
+  }
+  .say {
+    gap: 13px;
+  }
+  .say > div {
+    gap: 12px;
+  }
+  .say div p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .gos .btn {
+    min-height: 54px;
+  }
+}
+
+/* Work: every kind of job is a row of cards that turn as you swipe. "See all" opens them as a wall. */
+.work {
+  padding-top: 56px;
+  scroll-margin-top: -34px;
+}
+
+.hd {
+  display: block;
+  margin: 0 -10px;
+}
+
+.hd h2 {
+  padding: 0 20px;
+  margin-bottom: 14px;
+}
+
+.filter {
+  background: none;
+  border-radius: 0;
+  padding: 0 20px;
+  gap: 8px;
+  scroll-padding: 0 20px;
+  -webkit-mask: linear-gradient(to right, transparent, #000 20px calc(100% - 44px), transparent);
+  mask: linear-gradient(to right, transparent, #000 20px calc(100% - 44px), transparent);
+}
+
+.filter::after {
+  content: "";
+  flex: 0 0 24px;
+}
+
+.filter button {
+  background: var(--tile);
+  padding: 0 16px;
+  min-height: 44px;
+}
+
+.filter button:hover {
+  background: var(--tile);
+}
+
+.box {
+  margin: 22px -10px 0;
+}
+
+.grp {
+  --rh: min(104vw, 60svh);
+  display: block;
+  margin: 0;
+}
+
+.grp + .grp {
+  margin-top: 40px;
+}
+
+.kind {
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+  padding: 0 20px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.kind > div:first-child {
+  display: contents;
+}
+
+.kind h3 {
+  font-size: 29px;
+  margin: 0;
+}
+
+.kind p {
+  grid-area: 2 / 1 / 3 / 3;
+  max-width: none;
+  line-height: 1.38;
+}
+
+.kind .arr {
+  display: none;
+}
+
+.ctl .all {
+  min-height: 46px;
+  padding: 0 15px;
+  background: var(--tile);
+}
+
+.row {
+  padding: 0 20px;
+  gap: 12px;
+  border-radius: 0;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  overscroll-behavior-x: contain;
+}
+
+.v {
+  width: min(calc(var(--rh) * var(--ar)), 86vw);
+  scroll-snap-align: start;
+  view-timeline: --card inline;
+}
+
+.flip {
+  display: block;
+}
+
+.open .row {
+  gap: 22px 10px;
+}
+
+.cap b {
+  font-size: 17px;
+}
+
+/* Skills: the frame comes apart on one full-width surface, with one skill at a time under it. */
+.skills {
+  height: 300vh;
+  height: 300svh;
+  margin-top: 60px;
+  scroll-margin-top: 0;
+  background: var(--tile);
+  border-radius: 30px;
+}
+
+.pin {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 26px 0 var(--bar);
+  overflow: clip;
+}
+
+.how {
+  display: contents;
+}
+
+.how h2 {
+  order: 0;
+  max-width: none;
+  padding: 0 20px;
+  font-size: clamp(25px, 7.2vw, 40px);
+}
+
+.stage {
+  order: 1;
+  flex: 1;
+  min-height: 0;
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.stack {
+  --w: min(45cqw, 43cqh);
+  margin: 0;
+}
+
+.stage > p {
+  inset: auto 20px 2px;
+  font-size: 15px;
+}
+
+.steps {
+  order: 2;
+  padding: 0 20px;
+  min-height: 194px;
+}
+
+html:not(.still) .steps li:not(.on) {
+  display: none;
+}
+
+html:not(.still) .steps li {
+  border: 0;
+}
+
+.st {
+  min-height: 46px;
+  font-size: 32px;
+  letter-spacing: -.03em;
+  pointer-events: none;
+}
+
+.more > div {
+  display: block;
+}
+
+.more p {
+  max-width: 40ch;
+  padding-bottom: 12px;
+  line-height: 1.42;
+}
+
+.proof {
+  margin: 0;
+}
+
+.proof img {
+  height: 52px;
+  width: 40px;
+}
+
+.seg {
+  order: 3;
+  display: flex;
+  gap: 5px;
+  margin: 12px 20px 8px;
+}
+
+.seg i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background-color .3s;
+}
+
+.seg .on {
+  background: var(--acc);
+}
+
+@media (max-height: 740px) {
+  .stage > p {
+    display: none;
+  }
+  .pin {
+    padding-top: 20px;
+  }
+  .steps {
+    min-height: 178px;
+  }
+  .st {
+    min-height: 38px;
+    font-size: 27px;
+  }
+  .more p {
+    font-size: 16px;
+    padding-bottom: 9px;
+  }
+  .proof img {
+    height: 44px;
+    width: 34px;
+  }
+}
+
+.still .skills {
+  height: auto;
+}
+
+.still .pin {
+  height: auto;
+}
+
+.still .stage {
+  position: relative;
+  top: 0;
+  flex: none;
+  height: 380px;
+}
+
+.still .steps li {
+  padding: 8px 0 16px;
+}
+
+.still .seg {
+  display: none;
+}
+
+/* About: the photo runs edge to edge, the facts stand free, the lists are boxes. */
+.about {
+  margin-top: 60px;
+  grid-template: "desk" auto "hi" auto "jobs" auto "tools" auto "svc" auto / minmax(0, 1fr);
+}
+
+.curve {
+  display: none;
+}
+
+.desk {
+  margin: 0 -10px;
+  min-height: 0;
+  aspect-ratio: 1.05;
+  border-radius: 30px;
+}
+
+.about .t:not(.desk) {
+  padding: 24px 20px;
+}
+
+.about .t.hi {
+  background: none;
+  padding: 26px 10px 22px;
+  overflow: visible;
+  gap: 26px;
+}
+
+.hi h2 {
+  margin-bottom: 14px;
+}
+
+.facts dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.facts dl div {
+  gap: 2px;
+}
+
+.facts dl div:first-child,
+.facts dl div:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.facts dd {
+  line-height: 1.35;
+}
+
+.facts .btn {
+  min-height: 54px;
+  border-radius: 17px;
+}
+
+.jobs li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 14px;
+  padding: 14px 0;
+}
+
+.jobs i {
+  order: 1;
+}
+
+.jobs span {
+  order: 2;
+  flex: 0 0 100%;
+}
+
+.jobs p {
+  order: 3;
+  flex: 0 0 100%;
+}
+
+.jobs b,
+.jobs i {
+  line-height: 1.4;
+}
+
+.jobs p {
+  margin-top: 2px;
+  line-height: 1.42;
+}
+
+.jobs i,
+.jobs span {
+  font-size: 16px;
+}
+
+.tools {
+  gap: 22px;
+}
+
+.kit {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 8px;
+}
+
+.kit li {
+  font-size: 14px;
+  gap: 8px;
+}
+
+.kit span {
+  width: min(66px, 100%);
+  border-radius: 19px;
+  font-size: 26px;
+}
+
+.svc {
+  gap: 20px;
+}
+
+.svc div {
+  gap: 3px;
+}
+
+.svc h3 {
+  font-size: 18px;
+}
+
+.svc p {
+  line-height: 1.42;
+}
+
+.svc i {
+  margin: 0;
+}
+
+/* The end: the shoot photo, then one apricot screen that stands up over it as you reach it. */
+.end {
+  height: auto;
+  margin-top: 60px;
+}
+
+.fold {
+  position: static;
+  height: auto;
+  padding: 0;
+  gap: 0;
+  grid-template: "city" 118vw "mail" auto "next" auto / minmax(0, 1fr);
+  perspective: 1100px;
+}
+
+.anchor,
+.still .anchor {
+  top: calc(118vw - 30px);
+  bottom: auto;
+  scroll-margin-top: 0;
+}
+
+.city {
+  border-radius: 30px 30px 0 0;
+}
+
+.mail {
+  min-height: calc(100vh - 130px);
+  min-height: calc(100svh - 130px);
+  margin-top: -30px;
+  z-index: 1;
+  padding: 36px 20px 8px;
+  border-radius: 30px 30px 0 0;
+  gap: 24px;
+}
+
+.mail h2 {
+  font-size: min(19.5cqw, 11.6svh);
+  line-height: 1.06;
+}
+
+.do {
+  flex-direction: column;
+}
+
+.do .btn {
+  min-height: 62px;
+  font-size: 19px;
+}
+
+.addr {
+  gap: 2px;
+}
+
+.addr > span {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+.addr .to {
+  font-size: clamp(14.5px, 4.25vw, 20px);
+}
+
+.to svg {
+  display: none;
+}
+
+@media (max-width: 350px) {
+  .addr > span {
+    gap: 6px;
+  }
+  .copy {
+    min-width: 62px;
+    padding: 0 8px;
+    font-size: 15px;
+  }
+}
+
+.next {
+  background: var(--acc);
+  color: var(--on);
+  border-radius: 0;
+  margin-top: -1px;
+  padding: 14px 20px calc(22px + env(safe-area-inset-bottom));
+  gap: 2px;
+}
+
+.next p {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.next a,
+[data-theme=light] .next a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* The player fills the screen, with the details under the video. */
+.player {
+  overflow-y: auto;
+}
+
+.amb {
+  position: fixed;
+}
+
+.in,
+.player.wide .in {
+  display: block;
+  height: auto;
+  padding: 68px 10px 24px;
+}
+
+.scr {
+  height: min(74svh, calc((100vw - 20px) / var(--ar, .5625)));
+  margin: 0 auto 10px;
+}
+
+.wide .scr {
+  width: 100%;
+  height: auto;
+}
+
+.side,
+.wide .side {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  display: flex;
+  overflow: visible;
+  padding: 18px;
+}
+
+.x {
+  top: 10px;
+  right: 10px;
+}
+
+.side h2 {
+  padding: 0;
+}
+
+.list {
+  overflow: visible;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .city > img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .hero {
+      animation: lean linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+      transform-origin: 50% 100%;
+    }
+    @keyframes lean {
+      to {
+        transform: perspective(1100px) rotateX(16deg) scale(.9);
+      }
+    }
+    .grp:not(.open) .flip {
+      animation: turn linear both;
+      animation-timeline: --card;
+    }
+    @keyframes turn {
+      from {
+        transform: perspective(820px) translateX(-10%) rotateY(-34deg) scale(.9);
+      }
+      38%,
+      64% {
+        transform: perspective(820px);
+      }
+      to {
+        transform: perspective(820px) translateX(10%) rotateY(34deg) scale(.9);
+      }
+    }
+  }
+}

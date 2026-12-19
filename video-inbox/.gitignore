@@ -1,0 +1,6 @@
+# Raw videos stay on this computer. Only the texts and the small website versions are published.
+*
+!*/
+!.gitignore
+!*.txt
+!made.json

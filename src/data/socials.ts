@@ -1,17 +1,7 @@
+import { PERSONAL_INFO } from './personal';
+
 export const SOCIALS = [
-  {
-    platform: "LinkedIn",
-    url: "https://www.linkedin.com/in/narottam-sharan-18b203218",
-    icon: "linkedin"
-  },
-  {
-    platform: "YouTube",
-    url: "https://youtube.com/@narottamvisuals",
-    icon: "youtube"
-  },
-  {
-    platform: "Instagram",
-    url: "https://instagram.com/narottamvisuals",
-    icon: "instagram"
-  }
+  { platform: 'LinkedIn', url: PERSONAL_INFO.linkedin },
+  { platform: 'YouTube', url: PERSONAL_INFO.youtube },
+  { platform: 'Instagram', url: PERSONAL_INFO.instagram },
 ];

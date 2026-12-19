@@ -1,17 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="still" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--head--><title>Narottam Sharan</title><!--/head-->
+    <meta name="theme-color" content="#0f1a17" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Narottam Sharan | Creative Video Editor</title>
-    <meta name="description" content="Portfolio of Narottam Sharan, a Creative Video Editor specializing in high-retention, cinematic visual storytelling." />
-    <meta property="og:title" content="Narottam Sharan | Creative Video Editor" />
-    <meta property="og:description" content="Portfolio of Narottam Sharan, a Creative Video Editor specializing in high-retention, cinematic visual storytelling." />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Sets the colours before anything is drawn. When you change it, the build tells you what to write in vercel.json. -->
+    <script>
+      document.documentElement.className = 'js';
+      try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
-

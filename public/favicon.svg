@@ -1,4 +1,7 @@
-<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M8 32V8L20 32V8" stroke="#F8F8F8" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M32 8H24V20H32V32H24" stroke="#F8F8F8" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="9" fill="#0f1a17"/>
+  <g stroke="#f6ab7a" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M12 35V13L24 35V13"/>
+    <path d="M36 13H28V24H36V35H28"/>
+  </g>
 </svg>

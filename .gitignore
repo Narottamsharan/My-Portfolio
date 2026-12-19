@@ -1,8 +1,16 @@
 node_modules/
 build/
 dist/
+dist-ssr/
 coverage/
 .DS_Store
 *.log
 .env*
 !.env.example
+
+# Drafts and working notes stay on this computer
+/design-proposal/
+/.claude/
+/*.md
+!/README.md
+!/HOW_TO_SEND_VIDEOS.md
