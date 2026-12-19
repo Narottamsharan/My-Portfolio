@@ -19,13 +19,32 @@ const checkEnds = (group: HTMLElement) => {
   next.disabled = r.scrollLeft > far - 4;
 };
 
+const setHeight = (tile: HTMLElement, h: number) => tile.style.setProperty('--h', `${Math.floor(h * 20) / 20}px`);
+
+/** On a phone two videos share a line, and a wide one gets its own. If one is left over, the first leads with its text beside it. */
+const buildPairs = (all: HTMLElement[], shapes: number[], width: number, gap: number) => {
+  for (let i = 0; i < all.length;) {
+    if (shapes[i] > 1) {
+      setHeight(all[i], width / shapes[i]);
+      i++;
+      continue;
+    }
+    let end = i;
+    while (shapes[end] < 1) end++;
+    if ((end - i) % 2) all[i++].classList.add('lead');
+    for (; i < end; i += 2) [i, i + 1].forEach((k) => setHeight(all[k], (width - gap) / (shapes[i] + shapes[i + 1])));
+  }
+};
+
 /** Lines that fill the full width. Every video keeps its own shape, so nothing is cropped. */
 const buildWall = (group: HTMLElement) => {
   const style = getComputedStyle(row(group));
   const gap = parseFloat(style.columnGap);
-  const width = row(group).clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  // The exact width. clientWidth is rounded, and many phones are 392.7 wide: then a full line breaks in two.
+  const width = row(group).getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   const all = tiles(group);
   const shapes = all.map((tile) => Number(tile.style.getPropertyValue('--ar')));
+  if (phone.matches) return buildPairs(all, shapes, width, gap);
   const aim = clamp(width * 0.47, 300, 560);
   // The best line breaks: for every video, the cheapest way to end a line there.
   const cost = [0];
@@ -40,8 +59,7 @@ const buildWall = (group: HTMLElement) => {
     }
   }
   for (let end = all.length; end; end = start[end]) {
-    const h = Math.floor(Math.min(height[end], aim * 1.6) * 20) / 20;
-    all.slice(start[end], end).forEach((tile) => tile.style.setProperty('--h', `${h}px`));
+    all.slice(start[end], end).forEach((tile) => setHeight(tile, Math.min(height[end], aim * 1.6)));
   }
 };
 
@@ -52,6 +70,7 @@ const layOut = () => groups.forEach((group) => {
   group.classList.toggle('open', open);
   $('.all', group).textContent = open ? 'Back to all work' : `See all ${inGroup(id).length}`;
   row(group).scrollLeft = 0;
+  tiles(group).forEach((tile) => tile.classList.remove('lead'));
   if (open) buildWall(group);
   if (!group.hidden) checkEnds(group);
 });

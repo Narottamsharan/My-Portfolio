@@ -46,7 +46,7 @@ export const ContactForm = () => (
         <a className="own" href={mailto('role')}>Use my own mail app</a>
       </div>
       <p className="status" role="status" />
-      <p className="small">Your message reaches my inbox through EmailJS. I only use it to reply to you.</p>
+      <p className="small">Your message reaches my inbox through EmailJS. I only use it to reply to you. <a href="/privacy/" target="_blank">Privacy</a></p>
     </form>
   </dialog>
 );

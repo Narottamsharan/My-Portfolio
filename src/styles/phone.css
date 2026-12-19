@@ -362,7 +362,29 @@ h2 {
 }
 
 .open .row {
-  gap: 22px 10px;
+  gap: 26px 12px;
+}
+
+.open .v {
+  max-width: none;
+}
+
+.open .lead {
+  width: 100%;
+}
+
+.lead .flip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.lead .cap b {
+  font-size: 23px;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: 8px;
 }
 
 .cap b {

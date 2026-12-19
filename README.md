@@ -33,13 +33,14 @@ Then open <http://localhost:3000>. No keys are needed.
 | Photos | `public/images/`, their list is in `src/data/photos.ts` |
 | Titles and descriptions for Google | `src/seo.ts` |
 | Colours, sizes, the phone version | `src/styles/main.css`, `src/styles/phone.css` |
+| Google Analytics | `src/data/analytics.ts`, the privacy page is `src/pages/Privacy.tsx` |
 | Security headers and redirects | `vercel.json` |
 
 Run `npm run profile` after you change a job, a skill or one of the top three, so the PDF says the same.
 
 ## How it works
 
-React writes every page as finished HTML when the site is built. The browser gets no React. Only the start page loads a small script, for the moving previews, the player, the 3D scenes and the form. The video pages work without JavaScript.
+React writes every page as finished HTML when the site is built. The browser gets no React. Only the start page loads a small script, for the moving previews, the player, the 3D scenes and the form. The video pages work without JavaScript, they only load a small file that counts the visit.
 
 ```text
 video-inbox/      your original videos (only on this computer) and a text file for each

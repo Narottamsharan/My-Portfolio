@@ -28,7 +28,7 @@ export default function Contact() {
               <a className="to" href={`mailto:${PERSONAL_INFO.email}`}><Envelope />{PERSONAL_INFO.email}</a>
               <button className="copy" aria-live="polite">Copy</button>
             </span>
-            <nav aria-label="Social profiles">{SOCIALS.map((s) => <a key={s.platform} href={s.url} target="_blank" rel="noopener">{s.platform}</a>)}</nav>
+            <nav aria-label="Social profiles and privacy">{SOCIALS.map((s) => <a key={s.platform} href={s.url} target="_blank" rel="noopener">{s.platform}</a>)}<a href="/privacy/">Privacy</a></nav>
           </div>
         </div>
         <div className="t city"><Photo name="contact" sizes="(max-width: 1100px) 100vw, 33vw" /></div>

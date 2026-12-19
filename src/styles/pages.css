@@ -351,6 +351,86 @@ html:not(.js) .roll {
   gap: 22px;
 }
 
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 8px;
+  color: var(--dim);
+  text-underline-offset: 5px;
+}
+
+.foot {
+  margin-top: 20px;
+}
+
+/* ---------- the privacy page, and the question for visitors in Europe */
+
+.words {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 72px);
+  display: grid;
+  gap: clamp(32px, 4vw, 52px);
+}
+
+.words section {
+  display: grid;
+  gap: 14px;
+}
+
+.words h2 {
+  font-size: clamp(23px, 2vw, 30px);
+  letter-spacing: -.02em;
+}
+
+.words p {
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+.words a {
+  text-underline-offset: 4px;
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 30px;
+  margin-top: 6px;
+  padding: 16px 16px 16px 22px;
+  border-radius: 18px;
+  background: var(--tile2);
+  font-weight: 600;
+}
+
+.ask {
+  position: fixed;
+  z-index: 8;
+  left: var(--pad);
+  bottom: var(--pad);
+  width: min(430px, 100vw - 2 * var(--pad));
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--tile);
+  box-shadow: 0 18px 50px rgb(0 0 0 / .35);
+}
+
+.ask a {
+  text-underline-offset: 4px;
+}
+
+.ask div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
 /* Quotes from clients, once there are confirmed ones. */
 .quote {
   grid-column: 1 / -1;
@@ -405,6 +485,21 @@ html:not(.js) .roll {
 
   .also .row {
     margin: 0 -10px;
+  }
+
+  .words {
+    padding: 28px 20px;
+  }
+
+  .count .btn {
+    width: 100%;
+  }
+
+  .ask {
+    left: 10px;
+    bottom: calc(var(--bar) + 10px);
+    width: calc(100vw - 20px);
+    padding: 16px;
   }
 
   .write {

@@ -93,6 +93,9 @@ export const videoHead = (video: Video, text: PageText) => head({
 
 export const notFoundHead = () => head({ path: '/', title: `Page not found | ${NAME}`, description: 'There is no page at this address.', image: '/og.jpg', imageAlt: '', schema: [], index: false });
 
+// Visitors need this page, a search for the name does not.
+export const privacyHead = () => head({ path: '/privacy/', title: `Privacy | ${NAME}`, description: 'What this site counts, what the contact form sends, and how to switch counting off.', image: '/og.jpg', imageAlt: '', schema: [], index: false });
+
 export const sitemap = (texts: PageText[]) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>${SITE}/</loc></url>

@@ -8,8 +8,10 @@ const MAIL: Record<Kind, [subject: string, body: string]> = {
   project: ['Video project for Narottam', 'Hi Narottam,\n\nWhat the video is for:\nLength:\nDeadline:\nLink to the footage:\n'],
 };
 
-export const mailto = (kind: Kind, about?: string) => {
-  const [subject, body] = MAIL[kind];
+/** A link that starts an email. With a text of your own, that text replaces the prepared questions. */
+export const mailto = (kind: Kind, about?: string, text?: string) => {
+  const [subject, questions] = MAIL[kind];
+  const body = text ?? questions;
   return `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(about ?? subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
 };
 

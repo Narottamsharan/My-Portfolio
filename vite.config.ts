@@ -15,7 +15,8 @@ const finishedPages = (): Plugin => ({
       const address = originalUrl.split(/[?#]/)[0];
       const page = all.find((p) => p.path === address || p.path === `${address}/`) ?? all[all.length - 1];
       const filled = fill(html, page);
-      return page.script ? filled : filled.replace('<script type="module" src="/src/main.ts"></script>', '<link rel="stylesheet" href="/src/styles/site.css" />');
+      if (page.script === 'main') return filled;
+      return filled.replace('<script type="module" src="/src/main.ts"></script>', `<link rel="stylesheet" href="/src/styles/site.css" />${page.script && '<script type="module" src="/src/site/visits.ts"></script>'}`);
     },
   },
   handleHotUpdate({ file, server }) {
@@ -29,6 +30,10 @@ export default defineConfig({
   plugins: [react(), finishedPages()],
   resolve: {
     alias: { '@': path.resolve(__dirname, '.') },
+  },
+  build: {
+    // visits.ts is also a file of its own, because the video pages load nothing else.
+    rollupOptions: { input: { index: path.resolve(__dirname, 'index.html'), visits: path.resolve(__dirname, 'src/site/visits.ts') } },
   },
   server: {
     // AI Studio switches file watching off with DISABLE_HMR, to prevent flickering while an agent edits.

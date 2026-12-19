@@ -4,7 +4,7 @@ import VideoTile from '@/src/components/VideoTile';
 import { mailto } from '@/src/data/mail';
 import { cover, facts, full, isWide, pictureSize, time, VIDEOS, type Video } from '@/src/data/videos';
 
-/** One video, one page. It is plain HTML on the live site: no JavaScript is sent with it. */
+/** One video, one page. It is plain HTML on the live site. Its only script counts the visit. */
 export default function VideoPage({ video, story }: { video: Video; story: string[] }) {
   const at = VIDEOS.indexOf(video);
   const others = [...VIDEOS.slice(at + 1), ...VIDEOS.slice(0, at)];
@@ -36,6 +36,7 @@ export default function VideoPage({ video, story }: { video: Video; story: strin
           <h2>More work</h2>
           <div className="row">{more.map((v) => <VideoTile key={v.id} video={v} still />)}</div>
         </section>
+        <p className="foot"><a href="/privacy/">Privacy</a></p>
       </main>
     </div>
   );
