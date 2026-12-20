@@ -26,7 +26,7 @@ export default function Privacy() {
           </section>
           <section>
             <h2>Everything else</h2>
-            <p>The site remembers {GA_ID ? 'your choice of light or dark colours and whether it may count you' : 'your choice of light or dark colours'}. That stays in your browser. Vercel hosts the site and handles your IP address to deliver it.</p>
+            <p>The site remembers your choice of light or dark colours, {GA_ID ? 'whether it may count you, ' : ''}and which videos and headline it showed you last, so the next visit shows others. That stays in your browser. Vercel hosts the site and handles your IP address to deliver it.</p>
           </section>
           <section>
             <h2>Questions</h2>

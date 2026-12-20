@@ -40,7 +40,7 @@ export const sharePicture = async ({ id, title, ar }) => {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const photo = data('public/images/profile/hoodie-green-1000.webp', 'image/webp');
   await save(page(`<div class="tile" style="flex:none;width:450px"><img src="${photo}" style="object-position:50% 40%"></div>
-    <div class="words tile" style="background:#f6ab7a;color:#1f110a"><p style="color:inherit;font-size:34px;line-height:1.25">You skip the gym.<br>You skip ads.<b style="display:block;font-size:112px;margin:18px 0 0 -5px;letter-spacing:-.05em">Now try me.</b></p>
+    <div class="words tile" style="background:#f6ab7a;color:#1f110a"><p style="color:inherit;font-size:34px;line-height:1.25">Your thumb was<br>about to scroll.<b style="display:block;font-size:112px;margin:18px 0 0 -5px;letter-spacing:-.05em">Gotcha.</b></p>
     <p style="color:inherit"><span style="color:inherit;font-size:34px">Narottam Sharan</span><br>Performance video editor and motion designer</p></div>`), 'public/og.jpg');
   const icon = readFileSync(path.join(root, 'public/favicon.svg'), 'utf8').replace(/rx="\d+"/, '');
   const png = path.join(root, 'public/icon.tmp.png');

@@ -2,11 +2,13 @@ import type { CSSProperties } from 'react';
 import { Play, Skip } from '@/src/components/Icons';
 import Photo from '@/src/components/Photo';
 import { MovingPicture } from '@/src/components/VideoTile';
+import { HEADLINES, pickHeadline } from '@/src/data/headlines';
 import { PICKS, SHOWREEL } from '@/src/data/page';
 import { address, cover, full, GROUPS, inGroup, pictureSize, thumb, time } from '@/src/data/videos';
 
 const number = ['no', 'one', 'two', 'three', 'four', 'five'][PICKS.length];
 const total = time(PICKS.reduce((sum, v) => sum + v.seconds, 0));
+const [line] = HEADLINES;
 const reel = { href: full(SHOWREEL), 'data-play': 'reel' };
 const three = { href: address(PICKS[0]), 'data-play': 'picks' };
 
@@ -22,13 +24,14 @@ export default function Hero() {
       </div>
 
       <div className="t say">
-        <p className="big">
+        <p className="big" style={{ '--k': line.size } as CSSProperties}>
           <span className="set">
-            <span>You skip the gym.</span> <span>You skip ads.</span>{' '}
+            <span>{line.setup[0]}</span> <span>{line.setup[1]}</span>{' '}
             <button className="skip ready" type="button"><span>Skip ad</span><Skip /></button>
           </span>{' '}
-          <span className="hit">Now try me.</span>
+          <span className="hit">{line.hit}</span>
         </p>
+        <script dangerouslySetInnerHTML={{ __html: pickHeadline }} />
         <div>
           <p>Meta ads, reels and AI video. <span className="nb">Open to full-time and freelance work.</span></p>
           <a className="btn quiet" href="#work">See the work</a>

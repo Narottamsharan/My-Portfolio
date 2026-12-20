@@ -1,3 +1,4 @@
+import { HEADLINES } from './data/headlines';
 import { PERSONAL_INFO } from './data/personal';
 import { SERVICES, TOOLKIT } from './data/services';
 import { address, cover, full, time, VIDEOS, type Video } from './data/videos';
@@ -42,7 +43,7 @@ export const homeHead = () => head({
   path: '/',
   ...HOME,
   image: '/og.jpg',
-  imageAlt: `${NAME}, next to the words: You skip ads. Now try me.`,
+  imageAlt: `${NAME}, next to the words: ${[...HEADLINES[0].setup, HEADLINES[0].hit].join(' ')}`,
   schema: [
     { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: NAME, inLanguage: 'en', publisher: PERSON },
     { '@type': 'ProfilePage', '@id': `${SITE}/#page`, url: `${SITE}/`, name: HOME.title, isPartOf: { '@id': `${SITE}/#site` }, mainEntity: PERSON },

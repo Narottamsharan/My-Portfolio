@@ -368,10 +368,15 @@ h3 {
 
 /* The set-up is quiet, the punchline fills the tile. Every line starts on the same edge, and the button ends where the punchline ends. */
 .big {
-  --f: min(19.8cqw, max(100svh, 620px) * .2216 - 99px);
+  --f: min(19.8cqw * var(--k, 1), max(100svh, 620px) * .2216 - 99px);
   width: fit-content;
   font-size: var(--f);
   white-space: nowrap;
+}
+
+/* The headline changes on every visit (src/data/headlines.ts). Until the line is picked it stays out of sight, so it never flashes. */
+.js .big:not(.picked) {
+  visibility: hidden;
 }
 
 .set {
@@ -1487,7 +1492,7 @@ h3 {
     gap: 12px;
   }
   .big {
-    --f: min(19.8cqw, max(100svh, 620px) * .2216 - 81px);
+    --f: min(19.8cqw * var(--k, 1), max(100svh, 620px) * .2216 - 81px);
   }
 }
 

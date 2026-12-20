@@ -102,6 +102,7 @@ function startSkip() {
 }
 
 export function startHero() {
+  $('.big').classList.add('picked'); // normally the script after the headline has done this already
   startGroups();
   startSkip();
   onScreen.observe($('.pick .reel'));

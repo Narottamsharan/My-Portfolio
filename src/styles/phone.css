@@ -168,7 +168,7 @@ h2 {
 }
 
 .big {
-  --f: min(19.8cqw, 12svh);
+  --f: min(19.8cqw * var(--k, 1), 12svh);
 }
 
 .set {
@@ -233,7 +233,7 @@ h2 {
     line-height: 1.3;
   }
   .big {
-    --f: min(19.8cqw, 9.6svh);
+    --f: min(19.8cqw * var(--k, 1), 9.6svh);
   }
   .say {
     gap: 13px;
