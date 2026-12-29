@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 import { printPdf } from './chrome.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const out = `${root}public/narottam-sharan-profile.pdf`;
+const out = `${root}design-proposal/narottam-sharan-profile.pdf`; // not on the site: people download public/narottam-sharan-resume.pdf
 const font = `data:font/woff2;base64,${readFileSync(`${root}src/assets/host.woff2`).toString('base64')}`;
 
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
@@ -16,7 +16,7 @@ try {
   await vite.close();
 }
 const pages = (readFileSync(out, 'latin1').match(/\/Type\s*\/Page\b/g) ?? []).length;
-console.log(`Made public/narottam-sharan-profile.pdf, ${pages} page${pages === 1 ? '' : 's'}`);
+console.log(`Made design-proposal/narottam-sharan-profile.pdf, ${pages} page${pages === 1 ? '' : 's'}`);
 if (pages !== 1) {
   console.log('It should fit on one page. Shorten a text in src/data.');
   process.exit(1);

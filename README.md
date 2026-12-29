@@ -17,7 +17,7 @@ Then open <http://localhost:3000>. No keys are needed.
 | `npm run build` | Makes the finished site in `dist/` |
 | `npm run preview` | Shows the finished site at <http://127.0.0.1:4173>, with the same headers as on Vercel |
 | `npm run videos` | Puts new and changed videos on the site, see [How to send your videos](HOW_TO_SEND_VIDEOS.md) |
-| `npm run profile` | Makes the one-page PDF for recruiters again |
+| `npm run profile` | Makes a one-page PDF from the site’s data, in `design-proposal/`. It is not on the site |
 | `npm run lint` | Checks the types |
 
 `npm run videos` needs ffmpeg. It and `npm run profile` need Chrome or Edge.
@@ -36,7 +36,7 @@ Then open <http://localhost:3000>. No keys are needed.
 | Google Analytics | `src/data/analytics.ts`, the privacy page is `src/pages/Privacy.tsx` |
 | Security headers and redirects | `vercel.json` |
 
-Run `npm run profile` after you change a job, a skill or one of the top three, so the PDF says the same.
+The resume people download is `public/narottam-sharan-resume.pdf`. To update it, replace that file and keep its name.
 
 ## How it works
 

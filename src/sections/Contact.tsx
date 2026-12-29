@@ -1,7 +1,7 @@
 import { Envelope } from '@/src/components/Icons';
 import Photo from '@/src/components/Photo';
 import { mailto } from '@/src/data/mail';
-import { NEXT, PROFILE_PDF } from '@/src/data/page';
+import { NEXT, RESUME_PDF } from '@/src/data/page';
 import { PERSONAL_INFO } from '@/src/data/personal';
 import { SOCIALS } from '@/src/data/socials';
 
@@ -34,7 +34,7 @@ export default function Contact() {
         <div className="t city"><Photo name="contact" sizes="(max-width: 1100px) 100vw, 33vw" /></div>
         <div className="t next">
           <p>Open to freelance projects, agency work and <span className="nb">full-time</span> editing roles, anywhere in the world.</p>
-          <a href={PROFILE_PDF} download>Download my one-page profile</a>
+          <a href={RESUME_PDF} download>Download my resume</a>
         </div>
       </div>
     </section>

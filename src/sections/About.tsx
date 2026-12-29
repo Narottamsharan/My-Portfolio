@@ -3,7 +3,7 @@ import Photo from '@/src/components/Photo';
 import { CERTIFICATES } from '@/src/data/certificates';
 import { EXPERIENCES } from '@/src/data/experience';
 import { mailto } from '@/src/data/mail';
-import { HIRING, PROFILE_PDF, TAGS } from '@/src/data/page';
+import { HIRING, RESUME_PDF, TAGS } from '@/src/data/page';
 import { TOOLKIT } from '@/src/data/services';
 import { TESTIMONIALS } from '@/src/data/testimonials';
 
@@ -26,7 +26,7 @@ export default function About() {
           <dl>{Object.entries(HIRING).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
           <div>
             <a className="btn" href={mailto('role')} data-write="role">Write to me about a role</a>
-            <a className="btn quiet" href={PROFILE_PDF} download>One-page profile, PDF</a>
+            <a className="btn quiet" href={RESUME_PDF} download>My resume, PDF</a>
           </div>
         </div>
       </div>

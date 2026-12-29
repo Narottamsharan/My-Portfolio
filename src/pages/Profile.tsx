@@ -32,7 +32,7 @@ main > div { display: flex; flex-direction: column; gap: 7mm; }
 const short = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 const List = ({ title, items }: { title: string; items: string[] }) => <section><h2>{title}</h2><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></section>;
 
-/** Printed to public/narottam-sharan-profile.pdf by "npm run profile". Every fact comes from src/data. */
+/** Printed to design-proposal/narottam-sharan-profile.pdf by "npm run profile". Every fact comes from src/data. */
 export default function Profile({ font }: { font: string }) {
   return (
     <html lang="en">

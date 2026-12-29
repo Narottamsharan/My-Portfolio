@@ -57,5 +57,5 @@ export const ABROAD = {
 // "Your next ___ needs an editor."
 export const NEXT = ['ad', 'reel', 'explainer', 'event', 'promo'];
 
-// The one-page profile for recruiters. "npm run profile" makes it again from these data files.
-export const PROFILE_PDF = '/narottam-sharan-profile.pdf';
+// The resume people can download. To update it, replace public/narottam-sharan-resume.pdf with a file of the same name.
+export const RESUME_PDF = '/narottam-sharan-resume.pdf';

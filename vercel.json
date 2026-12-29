@@ -4,7 +4,8 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/work/", "destination": "/#work", "permanent": false }
+    { "source": "/work/", "destination": "/#work", "permanent": false },
+    { "source": "/narottam-sharan-profile.pdf", "destination": "/narottam-sharan-resume.pdf", "permanent": false }
   ],
   "headers": [
     {
