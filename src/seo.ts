@@ -1,4 +1,5 @@
 import { HEADLINES } from './data/headlines';
+import { OFFER } from './data/page';
 import { PERSONAL_INFO } from './data/personal';
 import { SERVICES, TOOLKIT } from './data/services';
 import { address, cover, full, time, VIDEOS, type Video } from './data/videos';
@@ -9,8 +10,8 @@ const NAME = PERSONAL_INFO.name;
 const PERSON = { '@id': `${SITE}/#narottam` };
 
 const HOME = {
-  title: `${NAME} | Performance Video Editor in India`,
-  description: `${NAME} edits Meta ads, reels, explainers and motion graphics, and makes AI video. Based in Bhilai, India. Open to full-time roles and freelance work.`,
+  title: `Performance Video Editor for DTC Brands | ${NAME}`,
+  description: `Remote video editor for D2C brands and agencies in the US, UAE and worldwide. Meta ads, reels, product films, motion graphics and AI video by ${NAME}.`,
 };
 
 /** What only the video's own page shows. It comes from the text file in video-inbox. */
@@ -59,6 +60,19 @@ export const homeHead = () => head({
       address: { '@type': 'PostalAddress', addressLocality: 'Bhilai', addressRegion: 'Chhattisgarh', addressCountry: 'IN' },
       knowsAbout: [...SERVICES.map((service) => service.title), ...TOOLKIT],
       sameAs: [PERSONAL_INFO.linkedin, PERSONAL_INFO.youtube, PERSONAL_INFO.instagram],
+    },
+    // The offer on the page, for companies in any country.
+    {
+      '@type': 'Service',
+      '@id': `${SITE}/#services`,
+      name: OFFER.title,
+      description: OFFER.text,
+      serviceType: 'Video editing',
+      url: `${SITE}/#services`,
+      provider: PERSON,
+      areaServed: [...['United States', 'United Arab Emirates', 'United Kingdom'].map((name) => ({ '@type': 'Country', name })), 'Worldwide'],
+      audience: { '@type': 'BusinessAudience', audienceType: 'DTC brands and marketing agencies' },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Video editing services', itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.description } })) },
     },
   ],
 });

@@ -3,7 +3,7 @@ import { Service } from '@/src/types';
 export const SERVICES: Service[] = [
   {
     title: 'Ads and short-form video',
-    description: 'Meta ads, Instagram Reels and YouTube Shorts. Cut, captions, sound and colour.',
+    description: 'Meta ads, Reels, TikToks and YouTube Shorts. Cut, captions, sound and colour.',
     icon: 'Smartphone',
     turnaround: '2–3 days',
   },

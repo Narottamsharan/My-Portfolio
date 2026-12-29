@@ -7,7 +7,7 @@ import { track } from './visits';
 // ---------- the form
 const HINT: Record<Kind, string> = {
   role: 'The role, the company and when it starts. A link to the job post is enough.',
-  project: 'What the video is for, how long it should be, and when you need it.',
+  project: 'Your brand and country, what the video is for, its length and when you need it.',
 };
 
 function startForm() {
@@ -49,7 +49,7 @@ function startForm() {
     dialog.showModal();
     root.classList.add('lock');
     $('#name', form).focus();
-    track(link.dataset.write === 'role' ? 'open_form_role' : 'open_form_project');
+    track(link.dataset.write === 'role' ? 'open_form_role' : 'open_form_project', { from: link.closest('.player') ? 'player' : link.closest('section')?.classList[0] ?? 'page' });
   });
   dialog.addEventListener('close', () => { if (!$<HTMLDialogElement>('.player').open) root.classList.remove('lock'); });
   dialog.addEventListener('click', (e) => { if (e.target === dialog || (e.target as Element).closest('.x')) dialog.close(); });
@@ -78,6 +78,7 @@ function startForm() {
       choose(data.kind);
       status.textContent = 'Message sent. I’ll reply within 24 hours.';
     } catch (error) {
+      track('form_failed', { reason: error instanceof Error && error.message === 'wait' ? 'too soon' : 'not sent' });
       status.textContent = error instanceof Error && error.message === 'wait'
         ? 'Your last message just arrived. Wait half a minute before you send another.'
         : `Your message didn’t send. Press “Use my own mail app”: your text is already in it. Or write to ${PERSONAL_INFO.email}.`;

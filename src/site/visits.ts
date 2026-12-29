@@ -101,6 +101,15 @@ const watch = () => {
     if (video.closest('dialog')) track('page_view', { page_title: name, page_location: location.href });
     track('play_video', { video_title: name });
   }, true);
+  // Half of a video is where a curious visitor becomes an interested one.
+  const half = new WeakSet<HTMLVideoElement>();
+  document.addEventListener('timeupdate', (e) => {
+    const video = e.target as HTMLVideoElement;
+    const name = seen.get(video);
+    if (!name || half.has(video) || !(video.currentTime > video.duration / 2)) return;
+    half.add(video);
+    track('watch_half', { video_title: name });
+  }, true);
   document.addEventListener('ended', (e) => {
     const name = seen.get(e.target as HTMLVideoElement);
     if (name) track('finish_video', { video_title: name });
@@ -108,7 +117,16 @@ const watch = () => {
   // Runs after the form has taken its own clicks, so only links that really start an email are left.
   addEventListener('click', (e) => {
     if (!e.defaultPrevented && (e.target as Element).closest('a[href^="mailto:"]')) track('start_email');
+    const group = (e.target as Element).closest<HTMLElement>('button[data-group], a[data-group]')?.dataset.group;
+    if (group) track('pick_group', { group });
   });
+  // How many people get as far as the offer and the contact buttons.
+  const reached = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    reached.unobserve(target);
+    track(target.matches('.offer') ? 'see_offer' : 'see_contact');
+  }), { threshold: .6 });
+  $$('.offer, .do').forEach((box) => reached.observe(box));
 };
 
 if (GA_ID) {

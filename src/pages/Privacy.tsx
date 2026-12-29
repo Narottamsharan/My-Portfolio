@@ -15,7 +15,7 @@ export default function Privacy() {
             <section>
               <h2>Counting visits</h2>
               <p>I use Google Analytics to see how many people visit, where they come from and which videos they watch. It doesn’t tell me who you are, and I show no ads.</p>
-              <p>For this, Google gets the pages you open, what you play or click there, your rough location, and your browser and device type. Two cookies with a random number stay on your device for up to 13 months.</p>
+              <p>For this, Google gets the pages you open, what you play or click there, how far you scroll, your rough location, and your browser and device type. Two cookies with a random number stay on your device for up to 13 months.</p>
               <p>In Europe I ask first. Elsewhere it is on until you stop it here. It stays off if your browser sends the Global Privacy Control signal.</p>
               <div className="count"><p role="status">Without JavaScript nothing is counted.</p><button className="btn" type="button" hidden>Stop counting me</button></div>
             </section>

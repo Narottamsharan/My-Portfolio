@@ -20,8 +20,8 @@ export default function Contact() {
             </span>
           </h2>
           <div className="do">
-            <a className="btn" href={mailto('role')} data-write="role">Hire me full-time</a>
-            <a className="btn line" href={mailto('project')} data-write="project">Start a freelance project</a>
+            <a className="btn" href={mailto('project')} data-write="project">Start a project</a>
+            <a className="btn line" href={mailto('role')} data-write="role">Hire me full-time</a>
           </div>
           <div className="addr">
             <span>
@@ -33,7 +33,7 @@ export default function Contact() {
         </div>
         <div className="t city"><Photo name="contact" sizes="(max-width: 1100px) 100vw, 33vw" /></div>
         <div className="t next">
-          <p>Open to <span className="nb">full-time</span> editing roles, freelance projects and agency work.</p>
+          <p>Open to freelance projects, agency work and <span className="nb">full-time</span> editing roles, anywhere in the world.</p>
           <a href={PROFILE_PDF} download>Download my one-page profile</a>
         </div>
       </div>

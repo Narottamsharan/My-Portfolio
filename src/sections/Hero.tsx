@@ -19,7 +19,7 @@ export default function Hero() {
         <Photo name="hero" sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 39vw" first />
         <div className="glass">
           <h1>Narottam Sharan</h1>
-          <p>Performance video editor and motion designer, Bhilai, India</p>
+          <p>Performance video editor and motion designer, worldwide</p>
         </div>
       </div>
 
@@ -33,7 +33,7 @@ export default function Hero() {
         </p>
         <script dangerouslySetInnerHTML={{ __html: pickHeadline }} />
         <div>
-          <p>Meta ads, reels and AI video. <span className="nb">Open to full-time and freelance work.</span></p>
+          <p>Meta ads, reels and AI video <span className="nb">for DTC brands and agencies.</span></p>
           <a className="btn quiet" href="#work">See the work</a>
           <div className="gos">
             <a className="btn reel" {...reel}><Play />{SHOWREEL.title}, {time(SHOWREEL.seconds)}</a>

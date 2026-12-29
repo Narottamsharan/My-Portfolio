@@ -545,10 +545,41 @@ html:not(.still) .steps li {
   display: none;
 }
 
+.brands {
+  margin-top: 60px;
+}
+
+.brands .t {
+  padding: 24px 20px;
+}
+
+.brands .offer {
+  background: none;
+  padding: 0 10px 14px;
+  overflow: visible;
+  gap: 24px;
+}
+
+.offer .btn {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 17px;
+}
+
+.deal {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.deal dt {
+  margin-bottom: 3px;
+  font-size: 18px;
+}
+
 /* About: the photo runs edge to edge, the facts stand free, the lists are boxes. */
 .about {
   margin-top: 60px;
-  grid-template: "desk" auto "hi" auto "jobs" auto "tools" auto "svc" auto / minmax(0, 1fr);
+  grid-template: "desk" auto "hi" auto "jobs" auto "tools" auto / minmax(0, 1fr);
 }
 
 .curve {
@@ -659,6 +690,7 @@ html:not(.still) .steps li {
 }
 
 .svc {
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -672,10 +704,6 @@ html:not(.still) .steps li {
 
 .svc p {
   line-height: 1.42;
-}
-
-.svc i {
-  margin: 0;
 }
 
 /* The end: the shoot photo, then one apricot screen that stands up over it as you reach it. */

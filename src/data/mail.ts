@@ -5,7 +5,7 @@ export type Kind = 'role' | 'project';
 // What the two buttons write when someone prefers their own mail app to the form.
 const MAIL: Record<Kind, [subject: string, body: string]> = {
   role: ['Editing role for Narottam', 'Hi Narottam,\n\nRole:\nCompany:\nFull-time, contract or freelance:\nStart date:\n'],
-  project: ['Video project for Narottam', 'Hi Narottam,\n\nWhat the video is for:\nLength:\nDeadline:\nLink to the footage:\n'],
+  project: ['Video project for Narottam', 'Hi Narottam,\n\nBrand and country:\nWhat the video is for:\nLength:\nDeadline:\nLink to the footage:\n'],
 };
 
 /** A link that starts an email. With a text of your own, that text replaces the prepared questions. */

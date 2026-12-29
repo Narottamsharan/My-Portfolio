@@ -4,7 +4,7 @@ import { CERTIFICATES } from '@/src/data/certificates';
 import { EXPERIENCES } from '@/src/data/experience';
 import { mailto } from '@/src/data/mail';
 import { HIRING, PROFILE_PDF, TAGS } from '@/src/data/page';
-import { SERVICES, TOOLKIT } from '@/src/data/services';
+import { TOOLKIT } from '@/src/data/services';
 import { TESTIMONIALS } from '@/src/data/testimonials';
 
 const Handle = ({ name }: { name: string }) => (
@@ -19,7 +19,7 @@ export default function About() {
       <div className="t hi">
         <div>
           <h2>About me</h2>
-          <p>I’m a performance video editor from Bhilai, Chhattisgarh. Most of what I make is short and vertical: Meta ads, reels, explainers, talking heads and event recaps. I also bring AI-made shots into an edit, with tools like Gemini Veo, and finish them by hand.</p>
+          <p>I’m a performance video editor from Bhilai, India. Most of what I make is short and vertical: Meta ads, reels, explainers, talking heads and event recaps. I also bring AI-made shots into an edit, with tools like Gemini Veo, and finish them by hand.</p>
         </div>
         <div className="facts">
           <h3>If you’re hiring</h3>
@@ -56,12 +56,6 @@ export default function About() {
           <Handle name="Start of the movement" /><Handle name="End of the movement" />
         </svg>
         <div className="track" aria-hidden="true"><i /></div>
-      </div>
-
-      <div className="t svc">
-        {SERVICES.map((s) => (
-          <div key={s.title}><h3>{s.title}</h3><p>{s.description}</p>{s.turnaround && <i>Usually {s.turnaround.replaceAll('–', '–\u2060')}</i>}</div>
-        ))}
       </div>
 
       {/* Empty until a client has confirmed a quote, see src/data/testimonials.ts. */}

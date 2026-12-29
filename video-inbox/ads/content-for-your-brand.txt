@@ -4,7 +4,7 @@ Tools: Premiere Pro, DaVinci Resolve
 Preview: 3.6-4.9, 10.4-12.0, 17.1-19.2
 Cover: 4.7
 YouTube: qNIV-Zm1bJw
-Order: 7
+Order: 4
 Uploaded: 2026-06-22T23:11:01-07:00
 Page: Content for your brand, talking-head reel
 

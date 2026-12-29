@@ -3,7 +3,7 @@ Client: YZen Media
 Year: 2026
 Preview: 23.6-26.4, 42.0-44.6
 Cover: 25.8
-Order: 4
+Order: 3
 Uploaded: 2026-12-19
 Page: What is AI automation? Explainer ad
 

@@ -1,6 +1,7 @@
 import { ContactForm, Player } from '@/src/components/Dialogs';
 import Header from '@/src/components/Header';
 import About from '@/src/sections/About';
+import Clients from '@/src/sections/Clients';
 import Contact from '@/src/sections/Contact';
 import Hero from '@/src/sections/Hero';
 import Skills from '@/src/sections/Skills';
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <Hero />
         <Work />
+        <Clients />
         <Skills />
         <About />
         <Contact />

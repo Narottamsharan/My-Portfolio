@@ -27,7 +27,7 @@ export const SKILLS = [
   { name: 'Cut', cv: 'Editing and pacing', text: 'I find the story in the raw footage and set the pace.', tool: 'Premiere Pro', proof: 'schizo-at-onyx' },
   { name: 'Colour', cv: 'Colour grading', text: 'I match the shots, then give them one look.', tool: 'DaVinci Resolve', proof: 'blue-lagoon' },
   { name: 'Motion graphics', cv: 'Motion graphics', text: 'Titles, shapes and type that explain what footage alone can’t.', tool: 'After Effects', proof: 'bcg-matrix-in-a-coffee-cup' },
-  { name: 'Captions', cv: 'Captions', text: 'Words that land on time, in your brand’s style.', tool: 'Premiere Pro', proof: 'from-government-school-to-microsoft' },
+  { name: 'Captions', cv: 'Captions', text: 'Words that land on time, in your brand’s style.', tool: 'Premiere Pro', proof: 'content-for-your-brand' },
   { name: 'Sound', cv: 'Sound design', text: 'Music, effects and clean voices, timed to the picture.', tool: 'Premiere Pro', proof: '3-idiots-in-real-life' },
 ];
 
@@ -40,6 +40,18 @@ export const HIRING = {
   'Current role': 'Video Editor, YZen Media',
   'Edits in': 'Hindi and English',
   'Based in': 'Bhilai, Chhattisgarh, India',
+};
+
+// The section for companies, right after the work. Prices, rounds of changes and times are promises: keep them true.
+export const OFFER = {
+  title: 'Remote video editing for DTC brands and agencies',
+  text: 'My desk is in India. Your customers can be anywhere. I take on projects from the US, the UAE, the UK and wherever else English works.',
+};
+export const ABROAD = {
+  'Time zones': 'Dubai is an hour and a half behind me, New York about ten. Send notes in your evening, I read them in my morning.',
+  Price: 'One price per project, in US dollars, agreed before I start.',
+  Changes: 'Two rounds are included: one for the structure, one for the details.',
+  'First step': 'Start with one video. If it works, we talk about the next ten.',
 };
 
 // "Your next ___ needs an editor."
