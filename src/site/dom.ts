@@ -10,7 +10,6 @@ export const still = matchMedia('(prefers-reduced-motion: reduce), (max-height: 
 export const scrolling: ScrollBehavior = reduced ? 'auto' : 'smooth';
 
 export const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
-export const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** False for clicks that should open a new tab or window. */
 export const plainClick = (e: MouseEvent) => !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;

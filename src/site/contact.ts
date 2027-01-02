@@ -30,7 +30,7 @@ function startForm() {
   // What someone already wrote goes along into their own mail app, so nothing is typed twice.
   own.addEventListener('click', () => {
     const { kind, name, message: text } = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    if (text.trim()) own.href = mailto(kind as Kind, undefined, [text.trim(), name.trim()].filter(Boolean).join('\n\n'));
+    own.href = mailto(kind as Kind, undefined, text.trim() ? [text.trim(), name.trim()].filter(Boolean).join('\n\n') : undefined);
   });
 
   // Every button with data-write opens the form. With Ctrl, or without this script, it starts a normal email.

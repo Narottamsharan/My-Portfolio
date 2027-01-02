@@ -3,6 +3,7 @@ import { OFFER } from './data/page';
 import { PERSONAL_INFO } from './data/personal';
 import { SERVICES, TOOLKIT } from './data/services';
 import { address, cover, full, time, VIDEOS, type Video } from './data/videos';
+import { escape } from './lib/text';
 
 // Everything search engines and link previews read. scripts/prerender.mjs writes it into each page.
 export const SITE = 'https://narottamvisuals.in';
@@ -17,7 +18,6 @@ const HOME = {
 /** What only the video's own page shows. It comes from the text file in video-inbox. */
 export interface PageText { id: string; page: string; uploaded: string; story: string[] }
 
-const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const url = (video: Video) => `${SITE}${address(video)}`;
 const summary = (video: Video) => `${video.text} Edited by ${NAME}${video.client ? ` for ${video.client}` : ''}. Length ${time(video.seconds)}.`;
 

@@ -37,7 +37,7 @@ const run = promisify(execFile);
 const big = { maxBuffer: 64 * 1024 * 1024 };
 const json = async (file, empty) => (existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : empty);
 const rows = (list) => `[\n${list.map((x) => `  ${JSON.stringify(x)}`).join(',\n')}\n]\n`;
-const time = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const time = (s) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`; // the same as in src/data/videos.ts
 const megabytes = async (file) => `${((await stat(file)).size / 1e6).toFixed(1)} MB`;
 const groups = await json(path.join(root, 'src/data/groups.json'));
 const made = await json(madeFile, {});
