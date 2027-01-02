@@ -19,8 +19,12 @@ Then open <http://localhost:3000>. No keys are needed.
 | `npm run videos` | Puts new and changed videos on the site, see [How to send your videos](HOW_TO_SEND_VIDEOS.md) |
 | `npm run profile` | Makes a one-page PDF from the site’s data, in `design-proposal/`. It is not on the site |
 | `npm run lint` | Checks the types |
+| `npm run check` | Everything before publishing: types, tests, build, and the finished site in a real browser |
+| `npm test` | Only the quick tests, without a browser |
+| `npm run test:site` | Only the browser tests, on the last build |
+| `npm run measure` | Measures how fast the last build opens |
 
-`npm run videos` needs ffmpeg. It and `npm run profile` need Chrome or Edge.
+`npm run videos` needs ffmpeg. It, `npm run profile` and the browser tests need Chrome or Edge. The tests can only reach this computer: they never send an email or count a visit.
 
 ## Where to change things
 
@@ -52,7 +56,8 @@ src/sections/     the parts of the start page
 src/pages/        start page, video page, page not found, PDF profile
 src/site/         the script of the start page
 src/styles/       the look
-scripts/          build, preview, video and PDF tools
+scripts/          build, preview, check, video and PDF tools
+tests/            unit/ for the code, site/ for the finished site, tools/ that both use
 ```
 
 ## Contact

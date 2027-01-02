@@ -38,7 +38,10 @@ export const pictureSize = (v: Pick<Video, 'ar'>, short = 540) =>
   isWide(v) ? { width: Math.round((short * v.ar) / 2) * 2, height: short } : { width: short, height: Math.round(short / v.ar / 2) * 2 };
 
 /** 83 -> "1:23" */
-export const time = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;
+export const time = (seconds: number) => {
+  const whole = Math.round(seconds); // first, or 59.7 becomes 0:60
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+};
 
 /** The lines beside a video: what it is, for whom, when, and with which programs. */
 export const facts = (v: Video) =>

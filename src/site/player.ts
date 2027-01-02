@@ -1,8 +1,9 @@
 import { mailto } from '@/src/data/mail';
 import { PICKS, SHOWREEL, SHOWREEL_TALL } from '@/src/data/page';
 import { address, cover, facts, findVideo, full, inGroup, isWide, time, VIDEOS, type Video } from '@/src/data/videos';
+import { escape } from '@/src/lib/text';
 import { easing } from './curve';
-import { $, escape, phone, plainClick, reduced, root } from './dom';
+import { $, phone, plainClick, reduced, root } from './dom';
 
 const dialog = $<HTMLDialogElement>('.player');
 let list: Video[] = VIDEOS;
@@ -109,11 +110,11 @@ export function startPlayer() {
     e.preventDefault();
     if (link.dataset.play) {
       const reel = phone.matches ? SHOWREEL_TALL : SHOWREEL;
-      open(link.dataset.play === 'reel' ? reel : PICKS[0], [reel, ...PICKS], $('.fan img', link) ?? link, true);
+      open(link.dataset.play === 'reel' ? reel : PICKS[0], [reel, ...PICKS], $<HTMLElement>('.fan img', link) ?? link, true);
       return;
     }
     const video = findVideo(link.dataset.id!)!;
-    open(video, link.matches('.v') ? inGroup(video.group) : VIDEOS, $('.pic, img', link));
+    open(video, link.matches('.v') ? inGroup(video.group) : VIDEOS, $<HTMLElement>('.pic, img', link));
   });
 
   // Older links such as /#work/home-tour still open that video.

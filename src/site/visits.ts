@@ -8,8 +8,8 @@ const LIVE = /(^|\.)narottamvisuals\.in$/.test(location.hostname); // previews a
 const OFF = `ga-disable-${GA_ID}`; // Google's own switch
 const page = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
 
-// In Europe people are asked first.
-const EUROPE = /^(Europe\/|Arctic\/|Asia\/(Nicosia|Famagusta)|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+// In Europe people are asked first. That includes the parts of Spain, Portugal and France on other continents.
+const EUROPE = /^(Europe\/|Arctic\/|Asia\/(Nicosia|Famagusta)|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Marigot|Martinique)|Indian\/(Mayotte|Reunion))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
 const refusing = Boolean((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl);
 
 const chosen = () => { try { return localStorage.getItem(KEY); } catch { return null; } };

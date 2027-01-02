@@ -16,20 +16,26 @@ const moves = new Map((config.redirects || []).map((rule) => [rule.source, rule]
 const packed = new Map();
 
 http.createServer(async (request, response) => {
-  const { pathname, search } = new URL(request.url, 'http://x');
-  const url = decodeURIComponent(pathname);
+  let pathname, search, url;
+  try {
+    ({ pathname, search } = new URL(request.url, 'http://x'));
+    url = decodeURIComponent(pathname);
+  } catch { // an address like /%E0 means nothing
+    response.writeHead(400, { 'Content-Type': 'text/plain' });
+    return response.end('Bad address');
+  }
   const headers = { 'Cache-Control': 'public, max-age=0, must-revalidate' };
   for (const [test, list] of rules) if (test.test(url)) for (const { key, value } of list) headers[key] = value;
   const redirect = (to) => { response.writeHead(308, { ...headers, Location: to + search }); response.end(); };
   const move = moves.get(url);
   if (move) { response.writeHead(move.permanent ? 308 : 307, { ...headers, Location: move.destination }); return response.end(); }
-  if (config.trailingSlash && !url.endsWith('/') && !path.extname(url)) return redirect(`${url}/`);
+  if (config.trailingSlash && !url.endsWith('/') && !path.extname(url)) return redirect(`${pathname}/`);
 
   let file = path.join(dist, url);
   let status = 200;
-  if (file !== dist && !file.startsWith(dist + path.sep)) file = path.join(dist, '404.html');
+  const inside = file === dist || file.startsWith(dist + path.sep);
   if (url.endsWith('/')) file = path.join(file, 'index.html');
-  let info = await stat(file).catch(() => null);
+  let info = inside ? await stat(file).catch(() => null) : null;
   if (!info?.isFile()) { file = path.join(dist, '404.html'); status = 404; info = await stat(file).catch(() => null); }
   let body = await readFile(file).catch(() => Buffer.from('Not found'));
   headers['Content-Type'] = types[path.extname(file)] || 'application/octet-stream';
@@ -51,4 +57,4 @@ http.createServer(async (request, response) => {
   }
   response.writeHead(status, { ...headers, 'Content-Length': body.length });
   response.end(request.method === 'HEAD' ? undefined : body);
-}).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));
+}).listen(port, '127.0.0.1', function () { console.log(`http://127.0.0.1:${this.address().port}`); }); // port 0 takes a free one
